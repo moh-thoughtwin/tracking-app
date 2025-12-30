@@ -35,7 +35,7 @@ const AuthSchema: Schema = new Schema(
 // Hash password before saving
 AuthSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next();
-  this.password = await bcrypt.hash(this.password, 10);
+  this.password = await bcrypt.hash(this.password as string, 10);
   next();
 });
 
